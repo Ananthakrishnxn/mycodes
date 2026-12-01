@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
+<script>
+/* Remove ChatGPT link-attribution from the visible address bar. */
+(function () {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("utm_source") === "chatgpt.com") {
+      url.searchParams.delete("utm_source");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  } catch (_) {}
+})();
+</script>
 <meta name="description" content="GESTURA — A gesture-controlled multi-modal device built on Raspberry Pi 5, OpenCV and MediaPipe.">
 <title>GESTURA — Control Beyond Touch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
