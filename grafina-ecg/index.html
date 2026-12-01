@@ -254,9 +254,52 @@ html{scroll-behavior:auto;background:#a0a5b1}body{background:#a0a5b1;color:#1011
 .footer{position:relative;z-index:1;border:0;border-top:1px solid #ffffff75;color:#383a45;padding:28px 34px}.footer strong,.footer a{color:#252633}.backtop{z-index:4;border-radius:0;border-color:#343541;background:#a0a5b1;color:#22232d}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:translateY(0)}#progress{background:#fff;box-shadow:none}
 @media(max-width:680px){.nav{padding:0 16px;height:55px}.navlinks{background:#a0a5b1f2;border:0;border-bottom:1px solid #ffffff70;border-radius:0}.hero{padding:90px 18px 34px;min-height:100svh}.hero h1{font-size:clamp(55px,15vw,84px)}.hero-lead{max-width:320px}.section{padding:12vh 18px;min-height:auto}.section h2{font-size:clamp(43px,12vw,65px)}.metrics{grid-template-columns:repeat(2,1fr)}.metric{border-bottom:1px solid #ffffff55}.anatomy-visual{min-height:360px}.cta-panel{padding:25px;display:block}.footer{padding:25px 18px}}
-@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.reveal{opacity:1;transform:none;transition:none}}</style><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script></head>
-<body><canvas id="iceWorld" aria-hidden="true"></canvas>
-<div class="topline"></div><div class="progress" id="progress"></div><div class="cursor-aura" id="aura"></div>
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.reveal{opacity:1;transform:none;transition:none}}</style>
+<style id="pulsera-readable-motion-fix">
+:root{--bg:#071018!important;--panel:#0d1a24!important;--panel2:#12232e!important;--line:#29414b!important;--ink:#f5fbfc!important;--muted:#b7c8ce!important;--mint:#8df6db!important;--aqua:#75dce8!important;--blue:#a6b9ff!important;--lime:#d5ff79!important;--body:'DM Sans',sans-serif!important;--display:'Syne',sans-serif!important;--mono:'DM Mono',monospace!important}
+html,body{background:#071018!important;color:#f5fbfc!important}
+body{font-family:'DM Sans',sans-serif!important}
+body:before{opacity:.45!important;background-image:linear-gradient(#b7e7e51a 1px,transparent 1px),linear-gradient(90deg,#b7e7e51a 1px,transparent 1px)!important}
+body:after{background:radial-gradient(ellipse at 76% 10%,#69e4d21b,transparent 38%),radial-gradient(ellipse at 12% 50%,#718fff12,transparent 35%)!important}
+.nav{background:#071018ed!important;border-color:#d9f7f01e!important}
+.brand,.navlinks,.nav-cta,.hero h1,.section h2,.section h3,.editorial h3,.trial h3,.future-card h3,.cta-panel h2,.result-main h3,.member b{color:#f5fbfc!important}
+.navlinks a{color:#c1d0d5!important}.navlinks a:hover,.navlinks a.active{color:#8df6db!important}
+.hero-lead,.section-head p,.editorial p,.trial p,.arch-copy p,.result-main p,.result-point span,.future-card p,.cta-panel p,.member span,.spec span,.console-caption{color:#c2d0d5!important}
+.eyebrow,.mono{color:#8df6db!important}
+.hero h1 .mint,.section h2 em{color:#8df6db!important}
+.hero h1 .outline{-webkit-text-stroke:1.4px #d8e8e8!important;color:transparent!important}
+.hero{min-height:760px!important}
+.hero-art{isolation:isolate!important;overflow:visible!important}
+#worldCanvas{position:absolute!important;inset:-8% -10%!important;width:120%!important;height:116%!important;z-index:-1!important;pointer-events:none!important;opacity:1!important}
+.hero-art:before{content:"";position:absolute;width:min(76%,440px);aspect-ratio:1;border-radius:50%;border:1px solid #8df6db35;box-shadow:0 0 80px #68e7d21b,inset 0 0 80px #68e7d20e;animation:orbitalBreath 5s ease-in-out infinite;z-index:-1}
+.hero-art:after{content:"";position:absolute;width:min(58%,330px);aspect-ratio:1;border-radius:50%;border:1px dashed #9bb8ff55;animation:orbit 28s linear infinite;z-index:-1}
+.signal-card{background:linear-gradient(145deg,#122a35f5,#09141df7)!important;border:1px solid #8df6db80!important;box-shadow:0 35px 100px #000b,0 0 55px #8df6db20!important;animation:cardFloat 6s cubic-bezier(.45,0,.55,1) infinite!important}
+.signal-card:before{background:linear-gradient(125deg,#ffffff16,transparent 38%,transparent 70%,#8df6db18)!important}
+.signal-stat,.metric,.editorial,.trial,.node,.result-main,.result-point,.future-card,.member,.cta-panel,.boundary,.lab-console{background:linear-gradient(145deg,#10202a,#0a151e)!important;border-color:#35505a!important;color:#f5fbfc!important}
+.metric strong,.signal-stat b,.console-value b{color:#8df6db!important}
+.btn-primary{background:#8df6db!important;color:#071018!important}
+.btn-ghost{color:#f4fbfb!important;border-color:#6f8993!important}
+.case-btn{color:#d0dde1!important;background:#ffffff09!important;border-color:#ffffff25!important}
+.case-btn.active,.case-btn:hover{color:#8df6db!important;border-color:#8df6db!important;background:#8df6db12!important}
+.status,.tag,.metric-label,.micro,.footer,.footer a,.footer strong{color:#b9cbd0!important}
+.footer{border-color:#ffffff25!important}
+.reveal{opacity:0!important;transform:translateY(34px)!important;filter:blur(5px)!important;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease!important}
+.reveal.visible{opacity:1!important;transform:translateY(0)!important;filter:blur(0)!important}
+.hero-copy .eyebrow{animation:riseIn .8s .08s both}.hero h1{animation:riseIn 1s .2s both}.hero-lead{animation:riseIn 1s .36s both}.hero-actions{animation:riseIn 1s .5s both}.hero-foot{animation:riseIn 1s .64s both}
+.signal-card{animation:cardFloat 6s ease-in-out infinite!important}
+.float-tag{animation:tagBob 4.5s ease-in-out infinite!important}
+.float-tag.tag-b{animation-delay:-2.2s!important}
+.btn,.case-btn,.editorial,.trial,.future-card,.member{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+.editorial:hover,.trial:hover,.future-card:hover,.member:hover{transform:translateY(-7px)!important;border-color:#8df6db9c!important;box-shadow:0 22px 55px #0005!important}
+.progress{background:linear-gradient(90deg,#8df6db,#a6b9ff)!important;box-shadow:0 0 18px #8df6db!important}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cardFloat{0%,100%{transform:perspective(1100px) rotateY(-5deg) rotateX(2deg) translate3d(0,0,0)}50%{transform:perspective(1100px) rotateY(2deg) rotateX(-1deg) translate3d(0,-17px,10px)}}
+@keyframes orbitalBreath{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+@keyframes tagBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:760px){.hero{min-height:auto!important;padding-top:70px!important}.hero-art{min-height:470px!important;margin-top:10px}.signal-card{transform:none!important}.section{padding:78px 0!important}.navlinks{background:#071018!important}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.hero-copy .eyebrow,.hero h1,.hero-lead,.hero-actions,.hero-foot,.signal-card,.float-tag,.hero-art:before,.hero-art:after{animation:none!important}}
+</style>\n</head>
+<body><div class="topline"></div><div class="progress" id="progress"></div><div class="cursor-aura" id="aura"></div>
 <header class="nav"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h4l3-7 5 14 3-7h5"/><circle cx="12" cy="12" r="10" opacity=".25"/></svg></span><span>PULSERA<small>WEARABLE ECG RESEARCH</small></span></a>
 <nav class="navlinks" id="navlinks"><a href="#vision">Vision</a><a href="#electrode">Electrode</a><a href="#validation">Validation</a><a href="#system">System</a><a href="#results">Results</a><a href="#team">Team</a></nav><a class="nav-cta" href="#validation">EXPLORE THE SIGNAL ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button></header>
 <main id="top">
